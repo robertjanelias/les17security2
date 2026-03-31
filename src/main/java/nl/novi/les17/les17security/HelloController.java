@@ -24,4 +24,10 @@ public class HelloController {
     public String tellSecret() {
         return "secret....";
     }
+
+    @GetMapping("/users/{username}")
+    @PreAuthorize("@securityHelper.hasAccess(authentication.principal, #username)")
+    public String getSingleUser(@PathVariable String username, @AuthenticationPrincipal Jwt jwt) {
+        return "Has acces!";
+    }
 }
